@@ -1,0 +1,17 @@
+{
+  "name": "ذاكرلي | ZAKERLY",
+  "short_name": "ذاكرلي",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f3f7fa",
+  "theme_color": "#102a43",
+  "description": "مساعدك الذكي لفهم المحاضرات",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

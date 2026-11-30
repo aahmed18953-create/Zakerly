@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#102a43">
+  <meta name="description" content="ذاكرلي - مساعدك الذكي لفهم المحاضرات">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <title>ذاكرلي | ZAKERLY</title>
+  <style>
+    :root{--navy:#102a43;--green:#159879;--bg:#f3f7fa;--ink:#183247;--muted:#718096}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink)}
+    header{background:white;padding:16px 18px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:5;box-shadow:0 2px 12px #102a4310}
+    .brand{font-weight:900;letter-spacing:1px;color:var(--navy);font-size:22px}.tag{font-size:11px;color:var(--muted)}
+    button,select{font:inherit}button{border:0;border-radius:13px;padding:13px 16px;font-weight:700;cursor:pointer}
+    .lang{background:#e7f4f0;color:var(--navy);padding:9px 12px}.wrap{max-width:720px;margin:auto;padding:16px 14px 40px}
+    .hero{background:linear-gradient(135deg,#102a43,#1b4965);border-radius:23px;padding:23px;color:white;margin:8px 0 22px}
+    .hero h1{font-size:23px;margin:0 0 8px}.hero p{line-height:1.8;color:#dce8f0;margin:0}
+    h2{font-size:18px;margin:20px 2px 11px}.panel,.feature,.result{background:white;border-radius:19px;padding:17px;margin:10px 0;box-shadow:0 4px 16px #102a4308}
+    .upload{border:2px dashed #b9d5d0;text-align:center;padding:24px 15px}.upload .symbol{font-size:35px;color:var(--green)}
+    .primary{background:var(--green);color:white;width:100%;margin-top:13px}.dark{background:var(--navy);color:white;width:100%;margin-top:12px}
+    input[type=file]{display:none}.filelist{font-size:13px;color:var(--muted);text-align:right;line-height:1.8;overflow-wrap:anywhere}
+    .features{display:grid;grid-template-columns:1fr 1fr;gap:10px}.feature{margin:0;padding:14px}.feature b{display:block;margin:7px 0 4px}.feature small{color:var(--muted);line-height:1.6}
+    select{width:100%;padding:12px;border:1px solid #dce5eb;border-radius:12px;background:white;color:var(--ink)}
+    .status{font-size:13px;line-height:1.7;margin-top:10px;color:#9a5b00}.result{white-space:pre-wrap;line-height:1.9;overflow-wrap:anywhere}
+    .hidden{display:none}.foot{text-align:center;color:var(--muted);font-size:11px;padding:20px}
+    @media(max-width:380px){.features{grid-template-columns:1fr}.hero h1{font-size:21px}}
+  </style>
+</head>
+<body>
+<header>
+  <div><div class="brand">ZAKERLY</div><div class="tag">ذاكر بذكاء، مش بمجهود أكتر</div></div>
+  <button class="lang" id="langBtn">العربية</button>
+</header>
+<main class="wrap">
+  <section class="hero">
+    <h1 id="welcome">أهلاً بيك في ذاكرلي 👋</h1>
+    <p id="intro">ارفع محاضرتك وخلي الذكاء الاصطناعي يساعدك تفهمها، تلخصها، وتراجعها.</p>
+  </section>
+  <h2 id="startTitle">ابدأ مذاكرتك</h2>
+  <section class="panel upload">
+    <div class="symbol">⇧</div>
+    <h3 id="uploadTitle">ارفع ملف المحاضرة</h3>
+    <p class="tag" id="uploadHint">PDF أو PowerPoint أو Word أو صور</p>
+    <input id="files" type="file" multiple accept=".pdf,.pptx,.docx,.png,.jpg,.jpeg,.webp">
+    <button class="primary" id="chooseBtn">اختار الملفات</button>
+    <div class="filelist" id="fileNames"></div>
+  </section>
+  <section class="panel">
+    <label for="language" id="languageLabel"><b>لغة الشرح</b></label>
+    <select id="language"><option value="ar">العربية</option><option value="en">English</option></select>
+    <button class="dark" id="analyzeBtn">✨ اشرح ولخّص المحاضرة</button>
+    <div class="status" id="status">ارفع ملفًا للبدء. تحليل المحاضرة يحتاج نشر خادم الذكاء الاصطناعي وإضافة مفتاح الخدمة عليه.</div>
+  </section>
+  <h2 id="featuresTitle">مميزات ذاكرلي</h2>
+  <section class="features">
+    <div class="feature"><span>📖</span><b id="f1">شرح المحاضرة</b><small id="d1">شرح مبسط خطوة بخطوة</small></div>
+    <div class="feature"><span>📝</span><b id="f2">تلخيص ذكي</b><small id="d2">أهم الأفكار والتعريفات</small></div>
+    <div class="feature"><span>🎯</span><b id="f3">اختبرني</b><small id="d3">أسئلة اختيار من متعدد</small></div>
+    <div class="feature"><span>🧠</span><b id="f4">كروت المراجعة</b><small id="d4">Flashcards للحفظ</small></div>
+  </section>
+  <section class="result hidden" id="result"></section>
+  <div class="foot">ZAKERLY © 2026 · مساعدك في المذاكرة</div>
+</main>
+<script src="app.js"></script>
+</body></html>
